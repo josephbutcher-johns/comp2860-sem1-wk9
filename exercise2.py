@@ -38,8 +38,6 @@ class SAES_CBC:
         '''
         ciphertext = b''
         #TODO: Your code should go here
-
-        plaintext = pad(plaintext, self.blocksize) #pads the text if its an odd number in this case as it works in 2 byte blocks
         blockbefore = self.iv
         for i in range(0, len(plaintext), self.blocksize):
             block = plaintext[i:i + self.blocksize]
