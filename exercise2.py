@@ -38,6 +38,15 @@ class SAES_CBC:
         '''
         ciphertext = b''
         #TODO: Your code should go here
+
+        plaintext = pad(plaintext, self.blocksize) #pads the text if its an odd number in this case as it works in 2 byte blocks
+        blockbefore = self.iv
+        for i in range(0, len(plaintext), self.blocksize):
+            block = plaintext[i:i + self.blocksize]
+            XORblock = strxor(block, blockbefore)
+            encryptedBlock = self.block_cipher.encrypt(XORblock)
+            ciphertext += encryptedBlock
+            blockbefore = encryptedBlock #changes blockbefore for each iteration
         return ciphertext
 
     def decrypt(self, ciphertext: bytes) -> bytes:
@@ -51,6 +60,13 @@ class SAES_CBC:
         '''
         plaintext = b''
         #TODO: Your code should go here
+        blockbefore = self.iv #text already padded
+        for i in range (0, len(ciphertext), self.blocksize): #increments by the block size, in this case two
+            block = ciphertext[i:i + self.blocksize] #gets the specifc block by getting the range within the text
+            decryptedBlock = self.block_cipher.decrypt(block)
+            XORblock = strxor(decryptedBlock, blockbefore)
+            plaintext += XORblock
+            blockbefore = block#the lines above are essentially yhe inverse of the encrypt function
         return plaintext
 
 if __name__ == '__main__':
